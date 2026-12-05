@@ -27,7 +27,7 @@
 | `x86_64` 交叉构建与资源检查 | `ARCH=x86_64 ./scripts/build.sh` + `./scripts/test.sh --resources` | **通过** | 源码可交叉编译 Intel 二进制且资源/minOS/签名合法；**不证明 Intel 真机交互兼容** |
 | 本地压缩包与校验和生成 | `./scripts/package.sh` | **通过** | 生成 `Sail-Pointer-2.4.4-macos-arm64-adhoc.zip` 与 `.sha256`（含 `LICENSE`、`NOTICE`、`NOTICE.md`、`安装说明.md` 等） |
 | 临时目录 Clean-Room 构建 | `scripts/prepare-source.py` 解包至 `/tmp` 后执行 `verify.py` / `build.sh` / `test.sh` | **通过** | 脱离工作目录可独立零外部依赖完成校验、编译与测试 |
-| 2.4.4 截图与 5 秒演示 GIF | AppKit 离屏渲染 + `ffmpeg` 编码 + 帧图人工核验 | **通过（GIF 0.21 MB）** | 核验了提取帧（`n=0/27/54`）及全部 4 张 2.4.4 PNG 截图，无裁切遮挡 |
+| 2.4.4 截图与 5 秒演示 GIF | AppKit 离屏渲染 + `ffmpeg` 编码 + 帧图人工核验 | **通过（EN 0.21 MB / ZH 223 KB）** | 分别核验中英双版提取帧（`n=0/27/54`）及全部 4 张 2.4.4 PNG 截图，无裁切遮挡 |
 | 网页交互复刻预览 (`site/`) | Chrome Headless / DevTools（`1280×1040`、`773×960` 皮肤工坊弹窗、`500×900` 与 `390×900` 移动视口） | **通过（0 水平溢出）** | 核验了皮肤工坊 `88×88` 缩略图严密落于 `96×96` 框内、表格 4 行完整可见及纯静态零外网依赖；仅限网页画布内交互模拟 |
 
 ---
@@ -54,9 +54,9 @@
 
 - **GitHub Actions 与 Pages 已实测通过：**
   - `Deploy Interactive Preview to GitHub Pages`（Run [`47508338754`](https://github.com/Tao-of-Sailing/Sail-Pointer/actions/runs/47508338754)）：`deploy` 作业在 14s 内 `success`，站点上线于 `https://tao-of-sailing.github.io/Sail-Pointer/`。
-  - `macOS build`（Run [`47509997416`](https://github.com/Tao-of-Sailing/Sail-Pointer/actions/runs/47509997416)，提交 `77a7009`）：`build (macos-15, arm64)`（56s）与 `build (macos-15-intel, x86_64)`（2m10s）均完成 `Build`、`Logic tests`、`Resource checks`、`Package local ad-hoc artifact` 与 `upload-artifact` 并全部 `success`。
+  - `macOS build`（Run [`47509997416`](https://github.com/Tao-of-Sailing/Sail-Pointer/actions/runs/47509997416) 提交 `77a7009` 与 Run [`47511544495`](https://github.com/Tao-of-Sailing/Sail-Pointer/actions/runs/47511544495) 提交 `a35a6d0`）：`build (macos-15, arm64)` 与 `build (macos-15-intel, x86_64)` 均完成 `Build`、`Logic tests`、`Resource checks`、`Package local ad-hoc artifact` 与 `upload-artifact` 并全部 `success`。
 - **线上资产与 Release `v2.4.4` 下载核验通过：**
-  - 通过 `curl -sI` 实测返回 `HTTP 200`：Pages 页面与全部 14 项 `site/assets/*.png`、`styles.css`（含 `.ws-thumb-box canvas` 修复）、`app.js`；主页仓库 `banner-sail-pointer-{light,dark}.png` 与页脚 SVG；本仓库 `docs/demo-sail-pointer.gif` 与 4 张 `docs/screenshots/*.png`。
+  - 通过 `curl -sI` 实测返回 `HTTP 200`：Pages 页面与全部 14 项 `site/assets/*.png`、`styles.css`（含 `.ws-thumb-box canvas` 修复）、`app.js`；主页仓库 `banner-sail-pointer-{light,dark}.png` 与页脚 SVG；本仓库 `docs/demo-sail-pointer.gif` 与 4 张 `docs/screenshots/*.png`（中文版 `docs/demo-sail-pointer-zh.gif` 与 `README.zh-CN.md` 链接随后同步上线）。
   - 预发布版 [`v2.4.4`](https://github.com/Tao-of-Sailing/Sail-Pointer/releases/tag/v2.4.4)（`isPrerelease: true`）全部 4 个附件返回 `HTTP 200`，经 `gh release download v2.4.4` 回读并用 `shasum -a 256 -c` 校验通过：
     - `Sail-Pointer-2.4.4-macos-arm64-adhoc.zip`（15,688,351 B）：`c4d4ccfbda5846402f554c965990a4a2cdd73495f59315826432615fdc7d93ae`
     - `Sail-Pointer-2.4.4-macos-x86_64-adhoc.zip`（15,721,013 B）：`24685f8a8c4b6f67c78d16b0d15364559947fabcf0d186eb6b0e3ac12438a7f5`

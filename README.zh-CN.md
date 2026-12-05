@@ -24,7 +24,7 @@
 
 ---
 
-![Sail-Pointer 2.4.4 5 秒交互演示：船长阿渡移动转身、点击敬礼波纹与上下滚动姿态](docs/demo-sail-pointer.gif)
+![Sail-Pointer 2.4.4 5 秒中文交互演示：船长阿渡移动转身、点击敬礼波纹与上下滚动姿态](docs/demo-sail-pointer-zh.gif)
 
 *v2.4.4 原生 AppKit 5 秒演示路径（`0–1 秒` 选择船长阿渡 → `1–2 秒` 移动转身 → `2–3 秒` 点击敬礼与波纹 → `3–4 秒` 上滚抬艏 → `4–5 秒` 下滚滑行）。静态界面截图：[中文浅色](docs/screenshots/settings-macos.png) · [英文浅色](docs/screenshots/settings-en-light.png) · [英文深色](docs/screenshots/settings-en-dark.png) · [DIY 皮肤工坊](docs/screenshots/workshop-en.png)。*
 

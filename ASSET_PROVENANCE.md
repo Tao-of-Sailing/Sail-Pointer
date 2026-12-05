@@ -19,7 +19,7 @@
 | [assets/app-icon/app-icon-v2.png](assets/app-icon/app-icon-v2.png) | 作者提供的帆形指针设计（内含 `Tao.S` + `Z1` 篆印） | App 图标母版 | **品牌标识保留版权**（仅限本应用原样分发使用，不含商标与二次改标授权） |
 | [assets/follow-pointer-design/signature.png](assets/follow-pointer-design/signature.png) | 作者品牌 `Tao.S` + `Z1` 浅底签字落款 | 设置侧栏浅色落款 | **品牌标识保留版权（All Rights Reserved）** |
 | [assets/follow-pointer-design/signature-dark.png](assets/follow-pointer-design/signature-dark.png) | 作者品牌 `Tao.S` + `Z1` 深底签字落款 | 设置侧栏深色落款 | **品牌标识保留版权（All Rights Reserved）** |
-| `docs/screenshots/*.png` 与 `docs/demo-sail-pointer.gif` | 本项目 v2.4.4 实际构建画面截取与录制 | 文档演示与截图 | 文档界面展示随本项目；其中品牌图标与签字元素保留版权 |
+| `docs/screenshots/*.png` 与 `docs/demo-sail-pointer*.gif` | 本项目 v2.4.4 实际构建画面截取与中英文录制 | 文档演示与截图 | 文档界面展示随本项目；其中品牌图标与签字元素保留版权 |
 
 ## 程序生成与脱敏边界
 

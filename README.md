@@ -137,7 +137,7 @@ Sail-Pointer/
 ├── Sources/                     # Swift/AppKit app sources (WhaleLife, ModifierBindings, SkinLibrary, L10n, UI)
 ├── Tests/                       # Logic & SkinLibrary test suites
 ├── assets/                      # 14 runtime PNGs, runtime-files.txt & theme reference notices (no SVGs)
-├── docs/                        # Bilingual guides, VALIDATION.md, screenshots & demo-sail-pointer.gif
+├── docs/                        # Bilingual guides, VALIDATION.md, screenshots & demo-sail-pointer*.gif
 ├── scripts/                     # build.sh, test.sh, package.sh, verify.py, check-bundle.py, prepare-source.py
 ├── site/                        # Pure-static GitHub Pages interactive replica (index.html, styles.css, app.js, assets/)
 ├── .github/workflows/           # macos.yml (arm64 + x86_64 CI) & pages.yml (Pages deploy)
