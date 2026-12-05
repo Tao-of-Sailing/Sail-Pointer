@@ -53,19 +53,19 @@
 ## 5. 线上部署验收与尚未验证边界
 
 - **GitHub Actions 与 Pages 已实测通过：**
-  - `Deploy Interactive Preview to GitHub Pages`（Run [`47508338754`](https://github.com/Tao-of-Sailing/Sail-Pointer/actions/runs/47508338754)）：`deploy` 作业在 14s 内 `success`，站点上线于 `https://tao-of-sailing.github.io/Sail-Pointer/`。
-  - `macOS build`（Run [`47509997416`](https://github.com/Tao-of-Sailing/Sail-Pointer/actions/runs/47509997416) 提交 `77a7009` 与 Run [`47511544495`](https://github.com/Tao-of-Sailing/Sail-Pointer/actions/runs/47511544495) 提交 `a35a6d0`）：`build (macos-15, arm64)` 与 `build (macos-15-intel, x86_64)` 均完成 `Build`、`Logic tests`、`Resource checks`、`Package local ad-hoc artifact` 与 `upload-artifact` 并全部 `success`。
-- **线上资产与 Release `v2.4.4` 下载核验通过：**
-  - 通过 `curl -sI` 实测返回 `HTTP 200`：Pages 页面与全部 14 项 `site/assets/*.png`、`styles.css`（含 `.ws-thumb-box canvas` 修复）、`app.js`；主页仓库 `banner-sail-pointer-{light,dark}.png` 与页脚 SVG；本仓库 `docs/demo-sail-pointer.gif` 与 4 张 `docs/screenshots/*.png`（中文版 `docs/demo-sail-pointer-zh.gif` 与 `README.zh-CN.md` 链接随后同步上线）。
-  - 预发布版 [`v2.4.4`](https://github.com/Tao-of-Sailing/Sail-Pointer/releases/tag/v2.4.4)（`isPrerelease: true`）全部 4 个附件返回 `HTTP 200`，经 `gh release download v2.4.4` 回读并用 `shasum -a 256 -c` 校验通过：
-    - `Sail-Pointer-2.4.4-macos-arm64-adhoc.zip`（15,688,351 B）：`c4d4ccfbda5846402f554c965990a4a2cdd73495f59315826432615fdc7d93ae`
-    - `Sail-Pointer-2.4.4-macos-x86_64-adhoc.zip`（15,721,013 B）：`24685f8a8c4b6f67c78d16b0d15364559947fabcf0d186eb6b0e3ac12438a7f5`
+  - `Deploy Interactive Preview to GitHub Pages`：Run [`47508338754`](https://github.com/Tao-of-Sailing/Sail-Pointer/actions/runs/47508338754)（v2.4.4）与 Run [`47516698650`](https://github.com/Tao-of-Sailing/Sail-Pointer/actions/runs/47516698650)（v2.4.5 重跑 `17s` `success`），站点实时上线于 `https://tao-of-sailing.github.io/Sail-Pointer/`。
+  - `macOS build`：Run [`47516698585`](https://github.com/Tao-of-Sailing/Sail-Pointer/actions/runs/47516698585)（提交 `7581551`，`v2.4.5`）：`build (macos-15, arm64)`（`1m3s`）与 `build (macos-15-intel, x86_64)`（`1m54s`）均通过 `Build`、`Logic tests`、`Resource checks`、`Package local ad-hoc artifact` 与 `upload-artifact`。（前期 v2.4.4 Runs `47509997416`、`47511544495`、`47512381040` 亦全部 `success`。）
+- **线上资产与 Release `v2.4.5` 下载核验通过：**
+  - 通过 `curl -4 -sI` 实测返回 `HTTP 200`：Pages 页面（含 `og:title` 与 `v2.4.5` 双芯片直达链接）、`app.js`、`styles.css`、全部 `site/assets/*.png`、主页仓库 `banner-sail-pointer-{light,dark}.png` 与页脚 SVG、以及本仓库 `docs/demo-sail-pointer.gif`、`docs/demo-sail-pointer-zh.gif`、`docs/demo-desktop-en.gif`、`docs/demo-desktop-zh.gif` 与 4 张 `docs/screenshots/*.png`。
+  - 预发布版 [`v2.4.5`](https://github.com/Tao-of-Sailing/Sail-Pointer/releases/tag/v2.4.5)（`isPrerelease: true`，基于提交 `7581551`）全部 4 个附件返回 `HTTP 200`，经 `curl -4` 完整下载回读并验证 `shasum -a 256 -c`（`OK`）与全部 26 条非 ASCII 路径 `0x800` UTF-8 标志（注：因本地网络拉取 Actions Azure Blob 制品限速，`x86_64` 上传包采用与通过 CI 的 `7581551` 完全同源的本机交叉编译 `x86_64` 包并做全套资源与 UTF-8 检验）：
+    - `Sail-Pointer-2.4.5-macos-arm64-adhoc.zip`（15,687,230 B）：`bb3f26a684faf2cf009dd09712a9417e83471eb976b9cabddfa4b0db45612250`
+    - `Sail-Pointer-2.4.5-macos-x86_64-adhoc.zip`（15,710,665 B）：`7a0684b9cffb0763e15e71dbe090a29ac5c06537db3341bb378291c13619cb60`
+  - 历史 [`v2.4.4`](https://github.com/Tao-of-Sailing/Sail-Pointer/releases/tag/v2.4.4)（`isPrerelease: true`）4 份附件亦曾完整回读校验通过（`arm64` `c4d4ccfb...`，`x86_64` `24685f8a...`），未覆盖修改旧包。
 - **尚未覆盖范围：**
-  - GitHub 网页与 Pages 在交互式浏览器子代理中曾部分巡检后被用户手动取消（未产生最终 `BROWSER_HOST_FACTS` 签收）；已由本地 Chrome CDP + 线上 `curl -sI` / Deployed CSS 匹配补核，登录态 GitHub Dark 模式全页面交互仍以线上最终浏览器查看为准；
-  - 本轮未替换本机已运行的 `/Applications/随指而行.app`，故未对新打包双语二进制执行实体菜单栏点击与前台 `Cmd+W/Q`（见第 4 节说明）；
+  - 未进行实机全局 `screencapture` 录屏（CLI 环境 `ScreenCaptureAccess: false`）；`docs/demo-desktop-{en,zh}.gif` 已明确标注为 AppKit 模拟文档叠加演示；
+  - 本轮未停止或替换本机已运行的 `/Applications/随指而行.app`，未对 `v2.4.5` 执行实体菜单点击与前台 `Cmd+W/Q`（沿用 2.4.3/2.4.4 历史真机基线）；
   - Intel (`x86_64`) Mac 真机桌面运行与交互（CI 仅代表云端交叉构建与逻辑/资源测试）；
-  - macOS `13.0` 至 `15.x` 旧系统实机运行；
-  - 多屏混合 DPI、投影仪与全屏应用边界下的实机表现；
+  - macOS `13.0` 至 `15.x` 旧系统实机运行、多屏混合 DPI / 投影仪 / 全屏边界；
   - 下载后的 Gatekeeper 隔离属性实际弹框与「仍要打开」实操体验；
   - Developer ID 正式签名与 Apple 公证（当前全线为 `ad-hoc` 本地签名）；
   - Windows / Linux 客户端实现（暂无实现）。
