@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/phisch/phinger-cursors",
+  "commit": "d8196cd133e5c168adbc84838da673ca0b8593b5",
+  "files": [
+    {
+      "upstream": "theme/dark/default_32.svg",
+      "local": "dark-default_32.svg",
+      "url": "https://raw.githubusercontent.com/phisch/phinger-cursors/d8196cd133e5c168adbc84838da673ca0b8593b5/theme/dark/default_32.svg"
+    },
+    {
+      "upstream": "theme/light/default_32.svg",
+      "local": "light-default_32.svg",
+      "url": "https://raw.githubusercontent.com/phisch/phinger-cursors/d8196cd133e5c168adbc84838da673ca0b8593b5/theme/light/default_32.svg"
+    },
+    {
+      "upstream": "LICENSE",
+      "local": "LICENSE",
+      "url": "https://raw.githubusercontent.com/phisch/phinger-cursors/d8196cd133e5c168adbc84838da673ca0b8593b5/LICENSE"
+    }
+  ]
+}

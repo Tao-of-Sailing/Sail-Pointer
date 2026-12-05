@@ -1,0 +1,25 @@
+Sail-Pointer (随指而行)
+Copyright 2026 Tao-of-Sailing (航道 Tao.S)
+
+1. Apache-2.0 Scope (Code & Built-in Character / Scene Assets)
+This product includes original Swift/AppKit source code, build and
+verification scripts, documentation, interactive web preview files,
+and built-in character/preview assets (whale, captain, white cat,
+hamster, preview-waves, and exported template examples) authored for
+Tao-of-Sailing (航道 Tao.S) and licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+2. Brand Marks & Personal Signature (Copyright Retained)
+Consistent with Section 6 of the Apache License, Version 2.0, no rights
+are granted in the trade names, trademarks, seals, or brand marks of
+Tao-of-Sailing (航道 Tao.S), including "航道 Tao.S", the L1 twin-sail
+mark, the Z1 Shuowen Xiaozhuan seal, signature.png / signature-dark.png,
+the brand signature/seal embedded in app-icon-v2.png, and repository
+header banners. All brand and signature rights remain reserved by
+Tao-of-Sailing (航道 Tao.S).
+
+3. Third-Party Notices & Fonts
+See THIRD_PARTY_NOTICES.md and assets/theme-references/ for preserved
+early cursor-theme reference records (Bibata / Phinger, not compiled
+into the application) and SIL OFL 1.1 attributions for open-source
+typefaces used in repository banners and signature seal outlines.

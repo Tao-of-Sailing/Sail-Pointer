@@ -1,0 +1,14 @@
+assets/deepseek-whale/whale-atlas-v1.png
+assets/captain-design/海风木艇.png
+assets/captain-design/船长动作.png
+assets/captain-design/港湾待机.png
+assets/white-cat-concepts/基础交互.png
+assets/white-cat-concepts/待机一.png
+assets/white-cat-concepts/待机二.png
+assets/hamster-design/基础交互.png
+assets/hamster-design/待机一.png
+assets/hamster-design/待机二.png
+assets/app-icon/app-icon-v2.png
+assets/follow-pointer-design/signature.png
+assets/follow-pointer-design/signature-dark.png
+assets/follow-pointer-design/preview-waves.png

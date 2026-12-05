@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/ful1e5/Bibata_Cursor",
+  "commit": "ddb09273cde49faeb6a32282660ff4293f52d6e0",
+  "files": [
+    {
+      "upstream": "svg/groups/modern/left_ptr.svg",
+      "local": "left_ptr.svg",
+      "url": "https://raw.githubusercontent.com/ful1e5/Bibata_Cursor/ddb09273cde49faeb6a32282660ff4293f52d6e0/svg/groups/modern/left_ptr.svg"
+    },
+    {
+      "upstream": "LICENSE",
+      "local": "LICENSE",
+      "url": "https://raw.githubusercontent.com/ful1e5/Bibata_Cursor/ddb09273cde49faeb6a32282660ff4293f52d6e0/LICENSE"
+    }
+  ]
+}
