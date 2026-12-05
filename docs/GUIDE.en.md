@@ -7,7 +7,7 @@ This guide covers daily operation, Gatekeeper first-launch steps, and creating c
 ## 1. Launching & First-Time Gatekeeper Steps
 
 1. **Pre-built Release ZIP:**
-   - Download `随指而行-2.4.4-macos-arm64-adhoc.zip` (Apple Silicon) from [Releases](https://github.com/Tao-of-Sailing/Sail-Pointer/releases) and unzip it.
+   - Download `Sail-Pointer-2.4.4-macos-arm64-adhoc.zip` (Apple Silicon) from [Releases](https://github.com/Tao-of-Sailing/Sail-Pointer/releases) and unzip it.
    - Quit any running older instance before dragging `随指而行.app` into `/Applications`.
 2. **Ad-hoc Signature & Gatekeeper:**
    - Pre-built ZIPs are signed locally with `codesign --sign -` (ad-hoc signature) and do **not** have a paid Apple Developer ID signature or Apple notarization.

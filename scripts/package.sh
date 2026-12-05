@@ -32,7 +32,7 @@ for theme in bibata phinger; do
     cp "$PROJECT_ROOT/assets/theme-references/$theme/LICENSE" "$PROJECT_ROOT/assets/theme-references/$theme/source.json" "$STAGE/assets/theme-references/$theme/"
 done
 if [[ -f "$PROJECT_ROOT/LICENSE" ]]; then cp "$PROJECT_ROOT/LICENSE" "$STAGE/LICENSE"; fi
-NAME="随指而行-$VERSION-macos-$ARCH-adhoc.zip"
+NAME="Sail-Pointer-$VERSION-macos-$ARCH-adhoc.zip"
 ditto -c -k --norsrc --noextattr "$STAGE" "$OUTPUT/$NAME"
 (cd "$OUTPUT" && shasum -a 256 "$NAME" > "$NAME.sha256")
 print -r -- "$OUTPUT/$NAME"

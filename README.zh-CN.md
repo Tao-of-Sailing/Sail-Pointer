@@ -60,9 +60,9 @@
 
 ### 1. 下载与首次打开（ad-hoc 本地签名）
 
-1. 前往 **[GitHub Releases](https://github.com/Tao-of-Sailing/Sail-Pointer/releases)** 下载对应安装包（Apple Silicon 选 `随指而行-2.4.4-macos-arm64-adhoc.zip`），建议先核对 `.sha256` 校验和：
+1. 前往 **[GitHub Releases](https://github.com/Tao-of-Sailing/Sail-Pointer/releases)** 下载对应安装包（Apple Silicon 选 `Sail-Pointer-2.4.4-macos-arm64-adhoc.zip`；另附 CI 编译的 `Sail-Pointer-2.4.4-macos-x86_64-adhoc.zip`，尚未在 Intel 真机实测），建议先核对 `.sha256` 校验和：
    ```zsh
-   shasum -a 256 -c 随指而行-2.4.4-macos-arm64-adhoc.zip.sha256
+   shasum -a 256 -c Sail-Pointer-2.4.4-macos-arm64-adhoc.zip.sha256
    ```
 2. 解压后先退出旧版本（如有运行），再将 `随指而行.app` 拖入「应用程序」。
 3. **首次打开（重要）：** 预发布安装包仅作本地 **ad-hoc** 签名，没有付费 Developer ID 正式签名，也未经过 Apple 公证。首次双击打开会遇到系统拦截提示：

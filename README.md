@@ -60,9 +60,9 @@ For full step-by-step usage details in English, see [docs/GUIDE.en.md](docs/GUID
 
 ### 1. Installing the Pre-built Release (Ad-hoc Signed)
 
-1. Download `随指而行-2.4.4-macos-arm64-adhoc.zip` (Apple Silicon) from **[GitHub Releases](https://github.com/Tao-of-Sailing/Sail-Pointer/releases)** and optionally verify its `.sha256` checksum:
+1. Download `Sail-Pointer-2.4.4-macos-arm64-adhoc.zip` (Apple Silicon) or `Sail-Pointer-2.4.4-macos-x86_64-adhoc.zip` (Intel CI cross-build, not yet hardware-tested) from **[GitHub Releases](https://github.com/Tao-of-Sailing/Sail-Pointer/releases)** and optionally verify its `.sha256` checksum:
    ```zsh
-   shasum -a 256 -c 随指而行-2.4.4-macos-arm64-adhoc.zip.sha256
+   shasum -a 256 -c Sail-Pointer-2.4.4-macos-arm64-adhoc.zip.sha256
    ```
 2. Unzip the archive, quit any older version if running, and drag `随指而行.app` into `/Applications`.
 3. **First-launch Gatekeeper step (Important):** Pre-built ZIPs use a local **ad-hoc** signature (`codesign --sign -`) with **no Developer ID certificate or Apple notarization**. On first open, macOS Gatekeeper will show a warning:
