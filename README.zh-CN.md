@@ -8,31 +8,32 @@
 
 # Sail-Pointer
 
-**随指而行 —— 原生 macOS 指针伙伴与演示高亮工具，保留系统光标与真实点击点，内置四款动态角色、15 种修饰键组合与 DIY 皮肤工坊。**
+**让演示更清楚，让鼠标有个自己的小伙伴。**
 
-纯 Swift / AppKit 编写，零第三方包依赖、零外网请求。你可以先在浏览器打开交互预览页体验动作物理，或直接下载 macOS 客户端：
+**随指而行（Sail-Pointer）** 是一款轻量、纯离线运行的 macOS 指针伙伴与演示高亮应用，纯 Swift / AppKit 编写，零第三方包依赖：
 
-- **网页交互复刻预览：** **[https://tao-of-sailing.github.io/Sail-Pointer/](https://tao-of-sailing.github.io/Sail-Pointer/)** *（仅限网页画布内模拟交互；跨应用桌面浮层需运行 macOS 原生客户端）*
-- **macOS 预发布版（`v2.4.4`，ad-hoc 本地签名）：** **[GitHub Releases](https://github.com/Tao-of-Sailing/Sail-Pointer/releases)**
+- **观众跟得清每次点击与指示：** 在文档、PPT 或软件界面上方叠加聚焦光圈、点击波纹以及按住触发的**荧光笔**、**激光笔**与**聚光灯**，不抢焦点、不遮挡准确落点。
+- **四款动态伙伴 + 支持换入你的 PNG：** 船长阿渡、肥鱼鲸鲸、小白喵喵、鼠鼠布丁随移动转向、点击动作、滚轮翻页与 8 种随机待机灵动响应；也支持直接导入自己的透明 PNG。
+- **在线试玩与客户端下载：** **[网页交互复刻预览](https://tao-of-sailing.github.io/Sail-Pointer/)** *（仅网页画布模拟；跨应用桌面浮层需下载 Mac 版）* · **[下载 v2.4.5（ad-hoc 签名）](https://github.com/Tao-of-Sailing/Sail-Pointer/releases/tag/v2.4.5)**
 
 [![航道 Tao.S](https://img.shields.io/badge/%E8%88%AA%E9%81%93-Tao.S-C88A3B?style=flat-square&labelColor=1D2F38)](https://github.com/Tao-of-Sailing)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-586B72?style=flat-square&labelColor=1D2F38)](LICENSE)
-[![macOS 13.0+](https://img.shields.io/badge/macOS-13.0%2B_Swift_AppKit-5C95A8?style=flat-square&labelColor=1D2F38)](#从源码构建与验证)
+[![macOS 13.0 构建目标](https://img.shields.io/badge/macOS-13.0_%E6%9E%84%E5%BB%BA%E7%9B%AE%E6%A0%87-5C95A8?style=flat-square&labelColor=1D2F38)](#从源码构建与验证)
 [![Interactive Preview](https://img.shields.io/badge/Demo-Browser_Replica-5C95A8?style=flat-square&labelColor=1D2F38)](https://tao-of-sailing.github.io/Sail-Pointer/)
 
 [English](README.md) | **简体中文**
 
 ---
 
-![Sail-Pointer 2.4.4 5 秒中文交互演示：船长阿渡移动转身、点击敬礼波纹与上下滚动姿态](docs/demo-sail-pointer-zh.gif)
+![10 秒中文讨论会幻灯片叠加演练：点击穿透选中复选框、Control 荧光笔、Option 激光笔、Command 聚光灯与菜单栏暂停](docs/demo-desktop-zh.gif)
 
-*v2.4.4 原生 AppKit 5 秒演示路径（`0–1 秒` 选择船长阿渡 → `1–2 秒` 移动转身 → `2–3 秒` 点击敬礼与波纹 → `3–4 秒` 上滚抬艏 → `4–5 秒` 下滚滑行）。静态界面截图：[中文浅色](docs/screenshots/settings-macos.png) · [英文浅色](docs/screenshots/settings-en-light.png) · [英文深色](docs/screenshots/settings-en-dark.png) · [DIY 皮肤工坊](docs/screenshots/workshop-en.png)。*
+*10 秒 AppKit 文档叠加演练（`0–2 秒` 伴随走位 → `2–3.5 秒` 点击穿透复选框 → `3.5–5.5 秒` `^` 荧光笔 → `5.5–7.5 秒` `⌥` 激光笔 → `7.5–9 秒` `⌘` 聚光灯 → `9–10 秒` 菜单栏暂停）。采用 Sail-Pointer 原生 AppKit 绘制引擎在示例讨论会文档上方程序渲染（非实机全局 `screencapture` 录屏；[中文设置预览动图](docs/demo-sail-pointer-zh.gif) · [中文浅色](docs/screenshots/settings-macos.png) · [英文浅色](docs/screenshots/settings-en-light.png) · [英文深色](docs/screenshots/settings-en-dark.png) · [DIY 皮肤工坊](docs/screenshots/workshop-en.png)）。*
 
 ---
 
 ## 缘起
 
-那天下午的讨论会要展示文档，需要用到鼠标激光笔和指针高亮功能。中午搜了一圈 macOS 上的现成工具，看到的几乎都要收费，于是灵机一动借着大模型在午休时间做出了第一版原型；后来又一点点打磨成了现在这个轻量、零付费、保留原生指针手感的桌面小工具。
+那天下午的讨论会要展示文档，需要用到鼠标激光笔和指针高亮功能。中午搜了一圈常见榜单上的工具，看到的多数都要收费，于是灵机一动借着大模型在午休时间做出了第一版原型；后来又一点点打磨成了现在这个轻量、零付费、保留原生指针手感的桌面小工具。
 
 ---
 
@@ -40,7 +41,7 @@
 
 1. **穿透浮层，保留系统指针与真实点击点：** 通过 AppKit 透明无激活浮层（`ignoresMouseEvents = true`、`nonactivatingPanel`）在窗口上方绘制高亮与角色，不替换系统光标，不截获点击，也不遮挡准确落点。
 2. **四款角色共用运动与随机待机调度：** 船长阿渡、肥鱼鲸鲸、小白喵喵、鼠鼠布丁共用移动转身、点击动作、上下滚动（适配自然滚动方向）与 8 种不相邻重复的随机待机（静止 3 秒触发，间隔 8–15 秒，任何输入立即打断）。
-3. **本地 DIY 皮肤工坊与 15 种修饰键组合：** 支持导入单张透明 PNG（`32–2048 px`）或三张 `2×2` 12 姿势图集文件夹（`512–2048 px`），资源原子写入 `~/Library/Application Support/随指而行/Skins`（更新应用不丢失），支持首页固定、改名、替换、删除与失败回滚；`Control`、`Option`、`Command`、`Shift` 共 15 种非空组合键可精确匹配、防冲突绑定到**荧光笔**、**激光笔**与**聚光灯**。
+3. **本地 DIY 皮肤工坊与 15 种修饰键组合：** 支持导入单张透明 PNG（`32–2048 px`，`≤ 16 MiB`）或三张 `2×2` 12 姿势图集文件夹（`512–2048 px`），资源原子写入 `~/Library/Application Support/随指而行/Skins`（更新应用不丢失），支持首页固定、改名、替换、删除与失败回滚；`Control`、`Option`、`Command`、`Shift` 共 15 种非空组合键可精确匹配、防冲突绑定到**荧光笔**、**激光笔**与**聚光灯**。
 
 | 你提供 | 随指而行输出 |
 | --- | --- |
@@ -58,11 +59,18 @@
 
 完整指南请见 [docs/使用说明.md](docs/使用说明.md) 与 [docs/DIY皮肤使用说明.md](docs/DIY皮肤使用说明.md)（英文操作指南见 [docs/GUIDE.en.md](docs/GUIDE.en.md)）。
 
-### 1. 下载与首次打开（ad-hoc 本地签名）
+### 1. 选择对应的 Mac 版本（`v2.4.5`，ad-hoc 本地签名）
 
-1. 前往 **[GitHub Releases](https://github.com/Tao-of-Sailing/Sail-Pointer/releases)** 下载对应安装包（Apple Silicon 选 `Sail-Pointer-2.4.4-macos-arm64-adhoc.zip`；另附 CI 编译的 `Sail-Pointer-2.4.4-macos-x86_64-adhoc.zip`，尚未在 Intel 真机实测），建议先核对 `.sha256` 校验和：
+不确定自己的 Mac 是哪种芯片？点击屏幕左上角 **苹果图标（）→ 关于本机**：`M1 / M2 / M3 / M4+` 选 **Apple 芯片**；`Core i5 / i7 / i9` 选 **Intel 芯片**。构建目标为 `macOS 13.0+`（具体实测覆盖见下方验证表）。
+
+| 你的 Mac | 直接下载（`v2.4.5`） | 实测状态 |
+| --- | --- | --- |
+| **Apple 芯片（`M1` / `M2` / `M3` / `M4+`）** | **[`Sail-Pointer-2.4.5-macos-arm64-adhoc.zip`](https://github.com/Tao-of-Sailing/Sail-Pointer/releases/download/v2.4.5/Sail-Pointer-2.4.5-macos-arm64-adhoc.zip)** | 推荐 · M 系列 Mac 本机 + CI 验证通过 |
+| **Intel 芯片（`x86_64`）** | **[`Sail-Pointer-2.4.5-macos-x86_64-adhoc.zip`](https://github.com/Tao-of-Sailing/Sail-Pointer/releases/download/v2.4.5/Sail-Pointer-2.4.5-macos-x86_64-adhoc.zip)** | 实验交叉构建 · CI 逻辑与资源检查通过，尚未在 Intel 真机实测 |
+
+1. 下载安装包与对应的 `.sha256`（全部附件见 **[Release v2.4.5](https://github.com/Tao-of-Sailing/Sail-Pointer/releases/tag/v2.4.5)**），建议先核对校验和：
    ```zsh
-   shasum -a 256 -c Sail-Pointer-2.4.4-macos-arm64-adhoc.zip.sha256
+   shasum -a 256 -c Sail-Pointer-2.4.5-macos-arm64-adhoc.zip.sha256
    ```
 2. 解压后先退出旧版本（如有运行），再将 `随指而行.app` 拖入「应用程序」。
 3. **首次打开（重要）：** 预发布安装包仅作本地 **ad-hoc** 签名，没有付费 Developer ID 正式签名，也未经过 Apple 公证。首次双击打开会遇到系统拦截提示：
@@ -113,18 +121,18 @@ open dist/.build/随指而行.app
 
 | 目标环境 | 验证状态 | 说明与边界 |
 | --- | --- | --- |
-| **macOS 26.6（`arm64`，Swift 6.3.3）** | **本机实测通过（`v2.4.4`）** | 通过 `build.sh`、`test.sh`（`--logic` / `--resources` / `--desktop`）、`package.sh`、`verify.py`、`audit_repo.py`、临时目录 clean-room 构建与双语 UI 渲染检查 |
-| **macOS `x86_64`（Intel）** | **仅通过交叉编译与 CI 构建；未在 Intel 真机实测** | 本地 `ARCH=x86_64` 编译与资源检查通过，GitHub Actions `macos-15-intel` 产出试验包，尚未在 Intel 硬件桌面验收 |
-| **macOS 13.0–15.x / 多屏异 DPI / 全屏** | **目标兼容，未在旧系统实机验收** | 显式设置 `LSMinimumSystemVersion = 13.0`；实体键盘 `Cmd+W/Q` 与菜单栏点击在维护者 Apple Silicon 主力机有过 2.4.3/2.4.4 历史验证 |
-| **网页交互复刻预览（`site/`）** | **已本地及 GitHub Pages 验证** | 纯静态 HTML/Canvas 零外网请求复刻版，仅限网页画布模拟演示 |
+| **macOS 26.6（`arm64`，Swift 6.3.3）** | **本机实测通过（`v2.4.5`）** | 通过 `build.sh`、`test.sh`（`--logic` / `--resources` / `--desktop`）、UTF-8 ZIP 打包与 `ditto` 解包还原、`verify.py` 与 `audit_repo.py` |
+| **macOS `x86_64`（Intel）** | **仅通过交叉编译与 CI 构建；未在 Intel 真机实测** | 本地 `ARCH=x86_64` 编译与资源检查通过，GitHub Actions `macos-15-intel` 通过 `--logic` 与 `--resources`，尚未在 Intel 硬件桌面验收 |
+| **macOS 13.0–15.x / 多屏异 DPI / 全屏** | **仅构建目标（`LSMinimumSystemVersion = 13.0`）** | 实体键盘 `Cmd+W/Q` 与菜单栏点击在维护者 Apple Silicon 主力机有过 2.4.3/2.4.4 历史验证；旧系统尚无实机覆盖 |
+| **网页交互复刻预览（`site/`）** | **已 Chrome CDP 与 Pages 实测** | 支持首图非阻塞加载、`Escape` 弹窗键盘路径与 `textContent` 安全渲染；仅限网页画布内交互 |
 | **Windows / Linux** | **尚未支持** | Python `verify.py` 可检查源包完整度，无法构建或运行本 macOS 应用 |
 
 ---
 
 ## 开源协议、品牌边界与第三方声明
 
-- **代码与内置角色／海浪素材（[LICENSE](LICENSE) · [NOTICE](NOTICE)）：** 采用 **Apache License 2.0**（`Copyright 2026 Tao-of-Sailing (航道 Tao.S)`），覆盖 Swift 源码、测试、脚本、网页交互预览、文档及四款内置角色与预览海浪图。
-- **品牌标识保留版权（All Rights Reserved）：** 依据 Apache-2.0 第 6 条，`航道 Tao.S` / `Tao.S` 名称、`L1` 双帆标志、`Z1` 小篆竖印、`signature*.png`、`app-icon-v2.png` 内嵌品牌签名与项目横幅保留全部版权，不得随代码协议用于商标冒名或独立再分发。
+- **代码与内置角色／海浪素材（[LICENSE](LICENSE) · [NOTICE](NOTICE)）：** 采用 **Apache License 2.0**（`Copyright 2026 Tao-of-Sailing (航道 Tao.S)`），覆盖 Swift 源码、测试、脚本、网页交互预览、文档及四款内置角色与预览海浪图（`whale-design`、`captain-design`、`white-cat-concepts`、`hamster-design`、`preview-waves.png`）。
+- **品牌素材政策（保留版权）：** 依据 Apache-2.0 第 6 条与 [NOTICE](NOTICE)，`航道 Tao.S` / `Tao.S` 名称、`L1` 双帆标志、`Z1` 小篆竖印、`signature*.png`、`app-icon-v2.png` 内嵌品牌签名与横幅保留版权。允许官方源码编译、评测/教程截图与官方安装包原样镜像；修改版对外发布请更换应用名称与图标，移除品牌签字落款。
 - **素材溯源与第三方致谢：** 详见 [ASSET_PROVENANCE.md](ASSET_PROVENANCE.md)、[NOTICE.md](NOTICE.md) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)（保留早期 Bibata `GPL-3.0` 与 Phinger `CC-BY-SA-4.0` 参考记录及横幅/篆印 `SIL OFL 1.1` 开源字体致谢）。
 
 <details>

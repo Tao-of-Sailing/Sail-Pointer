@@ -27,6 +27,8 @@ xcuserdata/
 !/docs/VALIDATION.md
 !/docs/demo-sail-pointer.gif
 !/docs/demo-sail-pointer-zh.gif
+!/docs/demo-desktop-en.gif
+!/docs/demo-desktop-zh.gif
 !/docs/screenshots/
 /docs/screenshots/*
 !/docs/screenshots/settings-macos.png
@@ -39,9 +41,9 @@ xcuserdata/
 !/assets/app-icon/
 /assets/app-icon/*
 !/assets/app-icon/app-icon-v2.png
-!/assets/deepseek-whale/
-/assets/deepseek-whale/*
-!/assets/deepseek-whale/whale-atlas-v1.png
+!/assets/whale-design/
+/assets/whale-design/*
+!/assets/whale-design/whale-atlas-v1.png
 !/assets/captain-design/
 /assets/captain-design/*
 !/assets/captain-design/海风木艇.png

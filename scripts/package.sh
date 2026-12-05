@@ -33,6 +33,31 @@ for theme in bibata phinger; do
 done
 if [[ -f "$PROJECT_ROOT/LICENSE" ]]; then cp "$PROJECT_ROOT/LICENSE" "$STAGE/LICENSE"; fi
 NAME="Sail-Pointer-$VERSION-macos-$ARCH-adhoc.zip"
-ditto -c -k --norsrc --noextattr "$STAGE" "$OUTPUT/$NAME"
+python3 - "$STAGE" "$OUTPUT/$NAME" <<'ZIP'
+import os, pathlib, stat, sys, time, zipfile
+stage = pathlib.Path(sys.argv[1])
+out_zip = pathlib.Path(sys.argv[2])
+with zipfile.ZipFile(out_zip, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+    for item in sorted(stage.rglob('*')):
+        rel = item.relative_to(stage)
+        if any(part == '.DS_Store' or part.startswith('._') for part in rel.parts):
+            continue
+        st = item.lstat()
+        mtime = time.localtime(st.st_mtime)[:6]
+        arcname = rel.as_posix() + ('/' if item.is_dir() else '')
+        zi = zipfile.ZipInfo(arcname, date_time=mtime)
+        zi.create_system = 3
+        zi.flag_bits |= 0x800
+        if item.is_symlink():
+            zi.external_attr = (stat.S_IFLNK | 0o777) << 16
+            zf.writestr(zi, os.readlink(item).encode('utf-8'))
+        elif item.is_dir():
+            zi.external_attr = ((stat.S_IFDIR | stat.S_IMODE(st.st_mode)) << 16) | 0x10
+            zf.writestr(zi, b'')
+        else:
+            zi.external_attr = (stat.S_IFREG | stat.S_IMODE(st.st_mode)) << 16
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zf.writestr(zi, item.read_bytes())
+ZIP
 (cd "$OUTPUT" && shasum -a 256 "$NAME" > "$NAME.sha256")
 print -r -- "$OUTPUT/$NAME"

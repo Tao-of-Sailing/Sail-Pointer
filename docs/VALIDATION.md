@@ -1,6 +1,6 @@
 # 验证基线 / Validation Baseline
 
-本文件严格区分历史验收、本次公开化打磨本地实测、线上 CI/Pages/Release 实测以及尚未验证事项。日期：2026-12-05，版本：`2.4.4 (24)`。
+本文件严格区分历史验收、`v2.4.5 (25)` 本地与 clean-room 实测、线上 CI/Pages/Release 实测以及尚未验证事项。日期：2026-12-05，当前版本：`2.4.5 (25)`。
 
 ---
 
@@ -19,16 +19,16 @@
 
 | 检查项 | 命令 / 工具 | 结果 | 证明边界 |
 | --- | --- | --- | --- |
-| 源包与资产自检 | `python3 scripts/verify.py` | **通过（82 源文件）** | 必选文档、SHA-256 清单、相对链接、隐私标记、PNG CRC、去元数据、透明单图示例与 `site/` 资源均合法 |
+| 源包与资产自检 | `python3 scripts/verify.py` | **通过（85 源文件）** | 必选文档、SHA-256 清单、相对链接、隐私标记、PNG CRC、去元数据、透明单图示例与 `site/` 资源均合法；全库去敏零命中旧测试路径名称 |
 | 公开仓库预推审计 | `audit_repo.py .` | **通过（0 warnings, 0 errors）** | 无 BOM、无坏链、无本机路径泄露、无超大文件 |
 | 隐私与去 AI 腔扫描 | `grep -rnE ...` | **零命中** | 无本机用户主目录绝对路径、个人邮箱、禁用句式或 Emoji 标题 |
-| `arm64` 原生构建 | `./scripts/build.sh` | **通过** | 编译含 `L10n.swift` 的原生双语 App、生成 `AppIcon.icns` 与 `SkinTemplate.zip`、完成 ad-hoc 签名 |
+| `arm64` 原生构建 | `./scripts/build.sh` | **通过** | 编译 `v2.4.5 (25)` 原生双语 App（改用 `assets/whale-design/`）、生成 `AppIcon.icns` 与 `SkinTemplate.zip`、完成 ad-hoc 签名 |
 | 全套逻辑与 AppKit 测试 | `./scripts/test.sh` | **通过** | `--logic`（四款角色动画/待机/中断 + 15 种修饰键）、`--resources`（`BUNDLE PASS`）、`--desktop`（皮肤库、偏好迁移、DIY 不选中、中英设置面板原生渲染） |
 | `x86_64` 交叉构建与资源检查 | `ARCH=x86_64 ./scripts/build.sh` + `./scripts/test.sh --resources` | **通过** | 源码可交叉编译 Intel 二进制且资源/minOS/签名合法；**不证明 Intel 真机交互兼容** |
-| 本地压缩包与校验和生成 | `./scripts/package.sh` | **通过** | 生成 `Sail-Pointer-2.4.4-macos-arm64-adhoc.zip` 与 `.sha256`（含 `LICENSE`、`NOTICE`、`NOTICE.md`、`安装说明.md` 等） |
-| 临时目录 Clean-Room 构建 | `scripts/prepare-source.py` 解包至 `/tmp` 后执行 `verify.py` / `build.sh` / `test.sh` | **通过** | 脱离工作目录可独立零外部依赖完成校验、编译与测试 |
-| 2.4.4 截图与 5 秒演示 GIF | AppKit 离屏渲染 + `ffmpeg` 编码 + 帧图人工核验 | **通过（EN 0.21 MB / ZH 223 KB）** | 分别核验中英双版提取帧（`n=0/27/54`）及全部 4 张 2.4.4 PNG 截图，无裁切遮挡 |
-| 网页交互复刻预览 (`site/`) | Chrome Headless / DevTools（`1280×1040`、`773×960` 皮肤工坊弹窗、`500×900` 与 `390×900` 移动视口） | **通过（0 水平溢出）** | 核验了皮肤工坊 `88×88` 缩略图严密落于 `96×96` 框内、表格 4 行完整可见及纯静态零外网依赖；仅限网页画布内交互模拟 |
+| UTF-8 ZIP 打包与解包还原 | `./scripts/package.sh` + Python `zipfile` + `ditto -x -k` | **通过（42 条目，26 条非 ASCII 均含 `0x800`）** | 生成 `Sail-Pointer-2.4.5-macos-arm64-adhoc.zip` 与 `.sha256`；验证 Python 读取无乱码、`ditto` 解包保持可执行位且 `codesign --verify --deep --strict` 通过 |
+| 临时目录 Clean-Room 构建 | `scripts/prepare-source.py` + `ditto` 解包至 `/tmp` 后完整 `verify`/`build`/`test`/`package` | **通过（`CLEAN_ROOM_UTF8_PASS`）** | 脱离工作目录可独立零外部依赖完成校验、编译、测试与 UTF-8 打包 |
+| 演示动图与帧图人工核验 | AppKit 离屏渲染 + `ffmpeg` 编码 + 抽帧视觉检查 | **通过（设置 EN 0.21 MB / ZH 223 KB；幻灯片演练 EN 737 KB / ZH 758 KB）** | `demo-sail-pointer*.gif`（`n=0/27/54`）与 `demo-desktop-{en,zh}.gif`（`n=26/54/78/96/114`）均逐帧检查。注：自动化 CLI 会话无 macOS 屏幕录制 TCC 权限（`CGPreflightScreenCaptureAccess() == false`），故 `demo-desktop-*.gif` 为使用 `Sail-Pointer` 原生绘制引擎在模拟讨论会文档上的程序叠加演练，非实机跨应用 `screencapture` 录屏 |
+| 网页交互复刻预览 (`site/`) | Chrome DevTools Protocol（`1280×960` 与 `390×900`） | **通过（0 水平溢出）** | 实测首图未完前 120ms 内语言按钮可交互、`Escape` 关闭工坊弹窗且焦点回位、假 PNG 提示报错、含 `<img src=x>` 文件名只以纯文本渲染（`childElementCount == 0`）、`v2.4.5` 双芯片直链与 OG Meta 完整；仅限网页画布内模拟 |
 
 ---
 

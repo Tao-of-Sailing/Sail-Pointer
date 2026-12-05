@@ -4,7 +4,7 @@
 
 | 文件 | 来源与制作方式 | 用途 | 授权状态 |
 | --- | --- | --- | --- |
-| [assets/deepseek-whale/whale-atlas-v1.png](assets/deepseek-whale/whale-atlas-v1.png) | 作者经 AI 辅助生成并筛选定稿 | 肥鱼鲸鲸运行图集 | **Apache-2.0**（随本项目开源） |
+| [assets/whale-design/whale-atlas-v1.png](assets/whale-design/whale-atlas-v1.png) | 作者提供的原创参考并经 AI 辅助生成与定稿 | 肥鱼鲸鲸运行图集 | **Apache-2.0**（随本项目开源） |
 | [assets/captain-design/海风木艇.png](assets/captain-design/海风木艇.png) | 作者提供并确认的船长默认形象 | 船长阿渡默认图 | **Apache-2.0**（随本项目开源） |
 | [assets/captain-design/船长动作.png](assets/captain-design/船长动作.png) | 延续选定船长造型的 AI 辅助动作图集 | 船长阿渡交互图集 | **Apache-2.0**（随本项目开源） |
 | [assets/captain-design/港湾待机.png](assets/captain-design/港湾待机.png) | 延续选定船长造型的 AI 辅助待机图集 | 船长阿渡待机图集 | **Apache-2.0**（随本项目开源） |
@@ -19,7 +19,7 @@
 | [assets/app-icon/app-icon-v2.png](assets/app-icon/app-icon-v2.png) | 作者提供的帆形指针设计（内含 `Tao.S` + `Z1` 篆印） | App 图标母版 | **品牌标识保留版权**（仅限本应用原样分发使用，不含商标与二次改标授权） |
 | [assets/follow-pointer-design/signature.png](assets/follow-pointer-design/signature.png) | 作者品牌 `Tao.S` + `Z1` 浅底签字落款 | 设置侧栏浅色落款 | **品牌标识保留版权（All Rights Reserved）** |
 | [assets/follow-pointer-design/signature-dark.png](assets/follow-pointer-design/signature-dark.png) | 作者品牌 `Tao.S` + `Z1` 深底签字落款 | 设置侧栏深色落款 | **品牌标识保留版权（All Rights Reserved）** |
-| `docs/screenshots/*.png` 与 `docs/demo-sail-pointer*.gif` | 本项目 v2.4.4 实际构建画面截取与中英文录制 | 文档演示与截图 | 文档界面展示随本项目；其中品牌图标与签字元素保留版权 |
+| `docs/screenshots/*.png` 与 `docs/demo-*.gif` | 本项目 v2.4.4 / v2.4.5 原生 AppKit 截取与中英文演示动画 | 文档演示与截图 | 文档界面展示随本项目；其中品牌图标与签字元素保留版权 |
 
 ## 程序生成与脱敏边界
 

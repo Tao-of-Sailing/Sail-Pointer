@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sail-Pointer (随指而行) — Interactive Browser Preview</title>
+  <meta name="description" content="Make your cursor easy to follow — with a companion of your own. Native macOS Swift/AppKit mouse companion, click-through highlighter/laser/spotlight, and DIY skin workshop." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sail-Pointer (随指而行) — Make Your Cursor Easy to Follow" />
+  <meta property="og:description" content="Try Captain A'du, Chubby Whale, Snowball Cat, Pudding Hamster, pointer halo, and modifier effects right in your browser, or download the native macOS AppKit app." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/Tao-of-Sailing/Sail-Pointer/main/docs/screenshots/settings-en-light.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="./assets/app-icon-v2.png" type="image/png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -15,11 +21,11 @@
         <div>
           <div class="brand-title">
             <strong data-i18n="topTitle">Sail-Pointer · 随指而行</strong>
-            <span class="version-pill">v2.4.4 (24)</span>
+            <span class="version-pill">v2.4.5 (25)</span>
             <span class="scope-pill" data-i18n="scopeBadge">Browser Interactive Replica</span>
           </div>
           <p class="scope-note" data-i18n="scopeNote">
-            Simulated browser preview faithfully replicating the native Swift/AppKit UI and animation physics inside this canvas. Cross-app click-through overlays, menu bar icon, and Carbon hotkeys run only in the native macOS app.
+            Make your cursor easy to follow—with a companion of your own. Canvas preview only; cross-app click-through overlays, menu bar icon, and global hotkeys run in the native macOS app.
           </p>
         </div>
       </div>
@@ -32,7 +38,7 @@
           <button type="button" class="seg-btn active" data-theme-btn="light" data-i18n="lightLabel">Light</button>
           <button type="button" class="seg-btn" data-theme-btn="dark" data-i18n="darkLabel">Dark</button>
         </div>
-        <a class="top-link" href="https://github.com/Tao-of-Sailing/Sail-Pointer/releases" target="_blank" rel="noopener" data-i18n="downloadBtn">Download v2.4.4 ↗</a>
+        <a class="top-link" href="#downloadStrip" data-i18n="downloadBtn">Download v2.4.5 ↓</a>
         <a class="top-link secondary" href="https://github.com/Tao-of-Sailing/Sail-Pointer" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
@@ -217,7 +223,7 @@
         <!-- About Page -->
         <div class="page" data-page="about">
           <h2 class="about-title" data-i18n="aboutHeading">Sail-Pointer · 随指而行</h2>
-          <p class="about-ver" data-i18n="aboutVer">Version 2.4.4 (Build 24) · macOS 13.0+ · Native Swift / AppKit</p>
+          <p class="about-ver" data-i18n="aboutVer">Version 2.4.5 (Build 25) · macOS 13.0 build target · Native Swift / AppKit</p>
           <p class="about-motto" data-i18n="aboutMotto">Tao.S (航道) · Light on the helm, moving with the wind.</p>
           <div class="sep"></div>
           <div class="about-lang-row">
@@ -231,13 +237,13 @@
           <div class="about-block">
             <h3 data-i18n="whyTitle">Origin</h3>
             <p data-i18n="whyText">
-              Built over a lunch break with an LLM before an afternoon seminar when I just wanted a simple pointer laser on Mac and saw existing tools were paid. Later refined into a full native AppKit mouse companion with four animated characters, 15 modifier-key combinations, and a DIY skin workshop.
+              Built over a lunch break with an LLM before an afternoon seminar when I needed a pointer laser on Mac and saw the common options in my search were paid. Later refined into a native AppKit companion with four animated characters, 15 modifier-key combinations, and a DIY skin workshop.
             </p>
           </div>
           <div class="about-block">
             <h3 data-i18n="licenseTitle">License &amp; Asset Boundaries</h3>
             <p data-i18n="licenseText">
-              Source code, scripts, web preview, and the four built-in character/wave asset sets are licensed under Apache-2.0 (Copyright 2026 Tao-of-Sailing). Tao.S brand marks, sails icon, Shuowen seal, and signatures retain All Rights Reserved copyright. Local pre-built ZIP releases are ad-hoc signed (unnotarized) — see Gatekeeper instructions in the README.
+              Source code, scripts, web preview, and built-in character/wave assets are licensed under Apache-2.0 (Copyright 2026 Tao-of-Sailing). Tao.S brand names, twin-sail mark, seals, and signatures retain All Rights Reserved copyright (official source builds and review screenshots permitted; modified forks should replace brand marks). Ad-hoc signed pre-releases require Gatekeeper "Open Anyway".
             </p>
           </div>
           <div class="about-links">
@@ -246,6 +252,28 @@
             <a class="panel-btn small link" href="https://github.com/Tao-of-Sailing/Sail-Pointer/issues" target="_blank" rel="noopener" data-i18n="issuesLink">Issues ↗</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="downloadStrip" class="download-strip" aria-label="Download Sail-Pointer for macOS">
+      <div class="download-head">
+        <div>
+          <h3 data-i18n="dlTitle">Download Sail-Pointer v2.4.5 for macOS</h3>
+          <p class="dl-sub" data-i18n="dlSub">Not sure which Mac chip you have? Click the Apple icon () → About This Mac: M1/M2/M3/M4+ is Apple Silicon; Core i5/i7/i9 is Intel. Build target: macOS 13.0+ (see Validation Baseline for tested systems).</p>
+        </div>
+        <a class="panel-btn small link" href="https://github.com/Tao-of-Sailing/Sail-Pointer/releases/tag/v2.4.5" target="_blank" rel="noopener" data-i18n="dlReleasePage">Release Notes &amp; .sha256 ↗</a>
+      </div>
+      <div class="download-grid">
+        <a class="dl-card primary" href="https://github.com/Tao-of-Sailing/Sail-Pointer/releases/download/v2.4.5/Sail-Pointer-2.4.5-macos-arm64-adhoc.zip" target="_blank" rel="noopener">
+          <div class="dl-badge" data-i18n="dlArmBadge">Recommended · Verified on M-series Mac</div>
+          <div class="dl-name" data-i18n="dlArmName">Apple Silicon (M1 / M2 / M3 / M4+)</div>
+          <div class="dl-meta">Sail-Pointer-2.4.5-macos-arm64-adhoc.zip · ↓</div>
+        </a>
+        <a class="dl-card" href="https://github.com/Tao-of-Sailing/Sail-Pointer/releases/download/v2.4.5/Sail-Pointer-2.4.5-macos-x86_64-adhoc.zip" target="_blank" rel="noopener">
+          <div class="dl-badge muted" data-i18n="dlIntelBadge">Experimental · CI cross-build (untested on Intel Mac)</div>
+          <div class="dl-name" data-i18n="dlIntelName">Intel Mac (x86_64)</div>
+          <div class="dl-meta">Sail-Pointer-2.4.5-macos-x86_64-adhoc.zip · ↓</div>
+        </a>
       </div>
     </section>
 
@@ -280,8 +308,9 @@
       <div class="ws-body">
         <h3 class="ws-heading" data-i18n="wsHeading">Let your own character sail with the pointer.</h3>
         <p class="ws-sub" data-i18n="wsSub">
-          Import any transparent PNG directly in your browser to test it inside the Live Preview canvas (client-side only, nothing is uploaded).
+          Import a transparent PNG (32–2048 px, max 10 MB) to test it in this canvas. Preview only for the current browser session — cleared on refresh, nothing is uploaded.
         </p>
+        <div id="wsAlert" class="ws-alert" role="status" aria-live="polite" hidden></div>
         <div class="ws-actions-top">
           <label class="panel-btn small file-btn">
             <span data-i18n="wsImportPng">Import Single PNG…</span>
@@ -315,7 +344,7 @@
           </div>
         </div>
         <p class="ws-note" data-i18n="wsNote">
-          Home keeps 2 pinned slots alongside None. Built-in skins can be pinned; browser-imported PNGs can be tested live and deleted.
+          Home keeps 2 pinned slots alongside None. Imported PNGs run only until page refresh; for persistent local storage and 12-pose sprite sheets, use the native macOS app.
         </p>
       </div>
     </div>

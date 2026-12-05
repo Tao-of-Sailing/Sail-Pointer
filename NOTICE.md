@@ -14,6 +14,10 @@
 - `L1` 一气双帆标志、`Z1`《说文》小篆竖印，以及应用图标母版 `assets/app-icon/app-icon-v2.png` 右下角的品牌签字与印章元素；
 - 托管于 `Tao-of-Sailing/Tao-of-Sailing` 的项目横幅与通用署名 SVG。
 
+**品牌素材使用政策（不造成官方背书误认）：**
+- **允许情况：** 开发者或打包者可原样编译官方源码、原样镜像官方发布包，或在评测、教程、演示截图中展示上述画面与标识。
+- **修改版要求：** 若基于本项目源码二次修改并向第三方发布衍生应用，请更换应用名称与图标，移除 `signature*.png` 及 `Tao.S` 篆印落款，不得保留官方品牌标识引起冒名误解。
+
 ## 3. 第三方参考与签名状态
 
 - Bibata（GPL-3.0）与 Phinger（CC-BY-SA-4.0）仅作早期选型参考，原始 SVG 未编入应用，亦未纳入默认公开源包；完整原文与元数据保留在 `assets/theme-references/` 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

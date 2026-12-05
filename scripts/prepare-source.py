@@ -24,6 +24,7 @@ files += ['scripts/' + name for name in ['build.sh', 'test.sh', 'package.sh', 'c
 files += ['docs/' + name for name in [
     '使用说明.md', 'GUIDE.en.md', 'DIY皮肤使用说明.md', '构建与发布.md',
     '路线图.md', '素材与许可.md', '皮肤格式.md', 'demo-sail-pointer.gif', 'demo-sail-pointer-zh.gif',
+    'demo-desktop-en.gif', 'demo-desktop-zh.gif',
     'screenshots/settings-macos.png', 'screenshots/settings-en-light.png',
     'screenshots/settings-en-dark.png', 'screenshots/workshop-en.png',
 ]]

@@ -8,7 +8,7 @@ APP_PATH="$BUILD_DIR/.build/随指而行.app"
 DEPLOYMENT_TARGET=13.0
 mkdir -p "$APP_PATH/Contents/MacOS" "$APP_PATH/Contents/Resources"
 xcrun swiftc -target "$ARCH-apple-macosx$DEPLOYMENT_TARGET" -module-cache-path "$BUILD_DIR/.module-cache" -O -framework AppKit -framework Carbon "$PROJECT_ROOT/Sources/ModifierBindings.swift" "$PROJECT_ROOT/Sources/SkinLibrary.swift" "$PROJECT_ROOT/Sources/WhaleLife.swift" "$PROJECT_ROOT/Sources/CaptainSkin.swift" "$PROJECT_ROOT/Sources/WhiteCatSkin.swift" "$PROJECT_ROOT/Sources/HamsterSkin.swift" "$PROJECT_ROOT/Sources/CustomSkinRenderer.swift" "$PROJECT_ROOT/Sources/L10n.swift" "$PROJECT_ROOT/Sources/SkinWorkshop.swift" "$PROJECT_ROOT/Sources/SettingsPanel.swift" "$PROJECT_ROOT/Sources/main.swift" -o "$APP_PATH/Contents/MacOS/PresenterPointer"
-cp "$PROJECT_ROOT/assets/deepseek-whale/whale-atlas-v1.png" "$APP_PATH/Contents/Resources/whale-atlas-v1.png"
+cp "$PROJECT_ROOT/assets/whale-design/whale-atlas-v1.png" "$APP_PATH/Contents/Resources/whale-atlas-v1.png"
 sips -Z 384 "$PROJECT_ROOT/assets/captain-design/海风木艇.png" --out "$APP_PATH/Contents/Resources/captain-helm.png" >/dev/null
 sips -Z 768 "$PROJECT_ROOT/assets/captain-design/船长动作.png" --out "$APP_PATH/Contents/Resources/captain-poses.png" >/dev/null
 sips -Z 768 "$PROJECT_ROOT/assets/captain-design/港湾待机.png" --out "$APP_PATH/Contents/Resources/captain-harbor.png" >/dev/null
@@ -50,8 +50,8 @@ cat > "$APP_PATH/Contents/Info.plist" <<'PLIST'
 <key>CFBundleDisplayName</key><string>随指而行</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>2.4.4</string>
-<key>CFBundleVersion</key><string>24</string>
+<key>CFBundleShortVersionString</key><string>2.4.5</string>
+<key>CFBundleVersion</key><string>25</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>

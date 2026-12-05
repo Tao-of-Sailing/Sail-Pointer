@@ -9,14 +9,24 @@ hamster, preview-waves, and exported template examples) authored for
 Tao-of-Sailing (航道 Tao.S) and licensed under the Apache License,
 Version 2.0 (see LICENSE).
 
-2. Brand Marks & Personal Signature (Copyright Retained)
-Consistent with Section 6 of the Apache License, Version 2.0, no rights
-are granted in the trade names, trademarks, seals, or brand marks of
+2. Brand Marks & Personal Signature (Copyright Retained + Brand Policy)
+Consistent with Section 6 of the Apache License, Version 2.0, no trademark
+rights are granted in the trade names, seals, or brand marks of
 Tao-of-Sailing (航道 Tao.S), including "航道 Tao.S", the L1 twin-sail
 mark, the Z1 Shuowen Xiaozhuan seal, signature.png / signature-dark.png,
 the brand signature/seal embedded in app-icon-v2.png, and repository
 header banners. All brand and signature rights remain reserved by
 Tao-of-Sailing (航道 Tao.S).
+
+Permitted nominal & build uses (without implying official endorsement):
+- Compiling official unmodified source code and packaging/mirroring
+  unmodified official Sail-Pointer releases with these included files.
+- Displaying screenshots or recordings of the app in reviews, tutorials,
+  or documentation.
+- Modified forks or derivative apps distributed externally must remove or
+  replace the product names ("Sail-Pointer" / "随指而行"), signature
+  images, seals, and custom brand icon marks so they are not mistaken
+  for official Tao-of-Sailing releases.
 
 3. Third-Party Notices & Fonts
 See THIRD_PARTY_NOTICES.md and assets/theme-references/ for preserved

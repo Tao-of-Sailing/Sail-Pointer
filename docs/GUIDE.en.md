@@ -1,13 +1,13 @@
 # Sail-Pointer Operating & DIY Skin Guide
 
-This guide covers daily operation, Gatekeeper first-launch steps, and creating custom skins for **Sail-Pointer (`随指而行`, v2.4.4)**.
+This guide covers daily operation, Gatekeeper first-launch steps, and creating custom skins for **Sail-Pointer (`随指而行`, v2.4.5)**.
 
 ---
 
 ## 1. Launching & First-Time Gatekeeper Steps
 
 1. **Pre-built Release ZIP:**
-   - Download `Sail-Pointer-2.4.4-macos-arm64-adhoc.zip` (Apple Silicon) from [Releases](https://github.com/Tao-of-Sailing/Sail-Pointer/releases) and unzip it.
+   - Download `Sail-Pointer-2.4.5-macos-arm64-adhoc.zip` (Apple Silicon M1–M4+) or `Sail-Pointer-2.4.5-macos-x86_64-adhoc.zip` (Intel experimental CI build) from [Releases v2.4.5](https://github.com/Tao-of-Sailing/Sail-Pointer/releases/tag/v2.4.5) and unzip it. Check your chip via ** → About This Mac**.
    - Quit any running older instance before dragging `随指而行.app` into `/Applications`.
 2. **Ad-hoc Signature & Gatekeeper:**
    - Pre-built ZIPs are signed locally with `codesign --sign -` (ad-hoc signature) and do **not** have a paid Apple Developer ID signature or Apple notarization.

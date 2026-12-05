@@ -1,4 +1,4 @@
-assets/deepseek-whale/whale-atlas-v1.png
+assets/whale-design/whale-atlas-v1.png
 assets/captain-design/海风木艇.png
 assets/captain-design/船长动作.png
 assets/captain-design/港湾待机.png
